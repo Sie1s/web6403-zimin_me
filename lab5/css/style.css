@@ -600,6 +600,28 @@ body {
   border-radius: 2px;
 }
 
+.booking__status {
+  margin: 15px 0 0;
+  min-height: 1em;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.booking__status_success {
+  color: var(--color-accent);
+}
+
+.booking__status_error {
+  color: var(--color-hint-error);
+}
+
+.booking__btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
 /* contacts */
 
 .contacts__box {

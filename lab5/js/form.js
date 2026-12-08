@@ -26,6 +26,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("booking-form");
   const dateInput = document.querySelector('input[name="arriving-date"]');
   
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const statusEl = document.getElementById("booking-status");
+
   const today = new Date();
   const yyyy = today.getFullYear();
   const mm = String(today.getMonth() + 1).padStart(2, '0');
@@ -103,11 +106,12 @@ document.addEventListener("DOMContentLoaded", () => {
     field.addEventListener("change", () => validateField(field, true));
   });
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     let allValid = true;
     let firstInvalid = null;
+
     fields.forEach((field) => {
       const ok = validateField(field, true);
       if (!ok) {
@@ -130,6 +134,48 @@ document.addEventListener("DOMContentLoaded", () => {
       formData.get("tourists-count")
     );
 
-    request.printToConsole();
+    console.log("Начало обработки POST-запроса\n")
+
+    submitBtn.disabled = true;
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = "Отправка...";
+    statusEl.textContent = "";
+    statusEl.className = "booking__status";
+
+    try {
+      const response = await fetch("http://localhost:3000/applications", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(request) 
+      });
+
+      if (!response.ok) {
+        throw new Error(`Ошибка сервера: ${response.status}`);
+      }
+
+      const result = await response.json();
+
+      statusEl.textContent = result.message || "Заявка успешно отправлена!";
+      statusEl.classList.add("booking__status_success");
+      
+      request.printToConsole();
+      
+      form.reset();
+      fields.forEach((field) => {
+        field.closest(".booking__fieldset").classList.remove("is-valid", "is-invalid");
+        const hint = field.closest(".booking__fieldset").querySelector(".booking__hint");
+        if (hint) hint.textContent = "";
+      });
+
+    } catch (error) {
+      console.error("Ошибка отправки:", error);
+      statusEl.textContent = "Не удалось отправить заявку. Проверьте, запущен ли сервер.";
+      statusEl.classList.add("booking__status_error");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
   });
 });
