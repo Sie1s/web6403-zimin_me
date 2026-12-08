@@ -455,50 +455,43 @@
             Хочу тур
           </h2>
           <div class="booking__tab">
-            <form class="booking__form flex" id="booking-form">
+            <form class="booking__form flex" id="booking-form" novalidate>
               <fieldset class="booking__fieldset">
-                <legend>
-                  Город вылета
-                </legend>
+                <legend>Город вылета</legend>
                 <select class="booking__select" name="departure-city">
                   <option value="Санкт-Петербург">Санкт-Петербург</option>
                   <option value="Москва">Москва</option>
                   <option value="Самара">Самара</option>
                   <option value="Ульяновск">Ульяновск</option>
                 </select>
+                <p class="booking__hint" id="hint-departure-city" aria-live="polite"></p>
               </fieldset>
               <fieldset class="booking__fieldset">
-                <legend>
-                  Страна
-                </legend>
+                <legend>Страна</legend>
                 <select class="booking__select" name="country">
                   <option value="Австралия">Австралия</option>
                   <option value="Турция">Турция</option>
                   <option value="Испания">Испания</option>
                   <option value="Бразилия">Бразилия</option>
                 </select>
+                <p class="booking__hint" id="hint-country" aria-live="polite"></p>
               </fieldset>
               <fieldset class="booking__fieldset">
-                <legend>
-                  Дата прибытия
-                </legend>
+                <legend>Дата прибытия</legend>
                 <input class="booking__date" type="date" name="arriving-date" required>
+                <p class="booking__hint" id="hint-arriving-date" aria-live="polite"></p>
               </fieldset>
               <fieldset class="booking__fieldset">
-                <legend>
-                  Ночей
-                </legend>
+                <legend>Ночей</legend>
                 <input class="booking__num" type="number" name="nights-count" min="3" max="31" placeholder="6" required>
+                <p class="booking__hint" id="hint-nights-count" aria-live="polite"></p>
               </fieldset>
               <fieldset class="booking__fieldset">
-                <legend>
-                  Туристы
-                </legend>
+                <legend>Туристы</legend>
                 <input class="booking__num" type="number" name="tourists-count" min="1" max="6" placeholder="2" required>
+                <p class="booking__hint" id="hint-tourists-count" aria-live="polite"></p>
               </fieldset>
-              <button class="btn booking__btn" type="submit">
-                Найти
-              </button>
+              <button class="btn booking__btn" type="submit">Найти</button>
             </form>
           </div>
         </div>
