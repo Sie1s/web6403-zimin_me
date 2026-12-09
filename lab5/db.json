@@ -1,0 +1,27 @@
+{
+  "/hotels": {
+    "get": {
+      "data": [
+        { "id": 1,  "name": "Lagoona española",                "city": "Барселона",         "price": 4698 },
+        { "id": 2,  "name": "Lagoona son típicas",             "city": "Барселона",         "price": 5148 },
+        { "id": 3,  "name": "Lagoona de la guerra",            "city": "Барселона",         "price": 6254 },
+        { "id": 4,  "name": "Lagoona empujar la creatividad",  "city": "Барселона",         "price": 6457 },
+        { "id": 5,  "name": "Lagoona el retorno",              "city": "Барселона",         "price": 6320 },
+        { "id": 6,  "name": "Lagoona suerte siguió siempre",   "city": "Барселона",         "price": 6824 },
+        { "id": 7,  "name": "Lagoona real",                    "city": "Мадрид",            "price": 7100 },
+        { "id": 8,  "name": "Lagoona playa",                   "city": "Валенсия",          "price": 7450 },
+        { "id": 9,  "name": "Lagoona mar",                     "city": "Валенсия",          "price": 5900 },
+        { "id": 10, "name": "Lagoona sol",                     "city": "Севилья",           "price": 6120 },
+        { "id": 11, "name": "Lagoona luna",                    "city": "Севилья",           "price": 6540 },
+        { "id": 12, "name": "Lagoona costa",                   "city": "Малага",            "price": 5780 },
+        { "id": 13, "name": "Lagoona blanca",                  "city": "Малага",            "price": 6900 },
+        { "id": 14, "name": "Lagoona azul",                    "city": "Пальма-де-Майорка", "price": 7350 }
+      ]
+    }
+  },
+  "/applications": {
+    "post": {
+      "data": { "status": "ok", "message": "Заявка успешно отправлена" }
+    }
+  }
+}
